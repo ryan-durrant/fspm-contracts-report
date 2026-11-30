@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 4317 -H 0.0.0.0",
-    "build": "next build",
+    "dev": "node scripts/materialize-fonts.mjs && next dev -p 4317 -H 0.0.0.0",
+    "build": "node scripts/materialize-fonts.mjs && next build",
     "start": "next start -p 4317 -H 0.0.0.0",
     "lint": "eslint",
     "test": "node --test tests/*.test.mjs",
