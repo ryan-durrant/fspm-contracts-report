@@ -1,13 +1,13 @@
 {
   "semester": "Winter 2027",
-  "reportDate": "2026-11-23",
+  "reportDate": "2026-11-30",
   "capacity": 700,
   "callouts": {
     "totalContracts": 700,
-    "bnh": 0.9971428571428571,
-    "women": 0.9957983193277311,
+    "bnh": 1,
+    "women": 1,
     "men": 1,
-    "market": 0.9008864811622753,
+    "market": 0.9127677911844373,
     "decimals": 0
   },
   "monthlyContracts": [
@@ -118,6 +118,10 @@
     {
       "label": "11/23",
       "value": 698
+    },
+    {
+      "label": "11/30",
+      "value": 700
     }
   ],
   "properties": {
@@ -125,7 +129,7 @@
       "filled": 234,
       "capacity": 234,
       "unapproved": 0,
-      "inactive": 3,
+      "inactive": 5,
       "lastYear": 234
     },
     "carriage-townhouse": {
@@ -146,27 +150,27 @@
       "filled": 79,
       "capacity": 79,
       "unapproved": 0,
-      "inactive": 3,
+      "inactive": 2,
       "lastYear": 78
     },
     "avonlea-house": {
-      "filled": 13,
+      "filled": 14,
       "capacity": 14,
-      "unapproved": 1,
-      "inactive": 1,
+      "unapproved": 0,
+      "inactive": 0,
       "lastYear": 14
     },
     "haven-blue": {
       "filled": 140,
       "capacity": 140,
       "unapproved": 0,
-      "inactive": 2,
+      "inactive": 3,
       "lastYear": 139
     },
     "haven-green": {
       "filled": 48,
       "capacity": 48,
-      "unapproved": 1,
+      "unapproved": 0,
       "inactive": 1,
       "lastYear": 48
     },
@@ -206,10 +210,10 @@
       "lastYear": 6
     },
     "haven-175": {
-      "filled": 6,
+      "filled": 7,
       "capacity": 7,
-      "unapproved": 1,
-      "inactive": 2,
+      "unapproved": 0,
+      "inactive": 4,
       "lastYear": 7
     },
     "haven-179": {
@@ -222,8 +226,8 @@
   },
   "lastYear": {
     "bnh": 0.9957142857142857,
-    "market": 0.9358308605341247,
-    "marketSold": 15138,
+    "market": 0.9420128585558852,
+    "marketSold": 15238,
     "marketCapacity": 16176,
     "decimals": 0,
     "monthlyContracts": [
@@ -334,6 +338,10 @@
       {
         "label": "11/23",
         "value": 697
+      },
+      {
+        "label": "11/30",
+        "value": 697
       }
     ],
     "byProperty": {
@@ -354,20 +362,20 @@
     }
   },
   "highlights": {
-    "contractsSoldThisWeek": 4,
+    "contractsSoldThisWeek": 2,
     "houses": {
+      "label": "There was a tie",
+      "count": 1
+    },
+    "apartments": {
       "label": "There was a tie",
       "count": 0
     },
-    "apartments": {
-      "label": "Carriage House",
-      "count": 2
-    },
     "marketCapacity": 16244,
-    "marketSold": 14634,
-    "women": 0.8468738749549982,
-    "men": 0.9577803059031728,
-    "market": 0.9008864811622753,
+    "marketSold": 14827,
+    "women": 0.8617544701788071,
+    "men": 0.9665023385159904,
+    "market": 0.9127677911844373,
     "decimals": 0,
     "monthlyMarketBeds": [
       {
@@ -477,31 +485,35 @@
       {
         "label": "11/23",
         "value": 14634
+      },
+      {
+        "label": "11/30",
+        "value": 14827
       }
     ]
   },
   "goals": {
     "shalynn-kate": {
-      "week": 2,
+      "week": 0,
       "month": 1
     },
     "kelsee-shaylee": {
       "week": 1,
-      "month": 1
+      "month": 2
     },
     "kenzie-lauren": {
       "week": 1,
-      "month": 17
+      "month": 18
     }
   },
   "nextSemester": {
     "semester": "Spring 2027",
-    "reportDate": "2026-11-23",
+    "reportDate": "2026-11-30",
     "capacity": 700,
     "callouts": {
       "totalContracts": 700,
-      "bnh": 0.41714285714285715,
-      "market": 0.13586555035705492,
+      "bnh": 0.43142857142857144,
+      "market": 0.1396823442501847,
       "decimals": 0
     },
     "monthlyContracts": [
@@ -552,6 +564,10 @@
       {
         "label": "11/23",
         "value": 292
+      },
+      {
+        "label": "11/30",
+        "value": 302
       }
     ],
     "properties": {
@@ -568,11 +584,11 @@
         "capacity": 14
       },
       "avonlea-women": {
-        "filled": 31,
+        "filled": 33,
         "capacity": 66
       },
       "haven-blue": {
-        "filled": 54,
+        "filled": 55,
         "capacity": 140
       },
       "haven-179": {
@@ -584,7 +600,7 @@
         "capacity": 7
       },
       "haven-163": {
-        "filled": 2,
+        "filled": 7,
         "capacity": 7
       },
       "haven-149": {
@@ -604,11 +620,11 @@
         "capacity": 6
       },
       "haven-green": {
-        "filled": 17,
+        "filled": 18,
         "capacity": 48
       },
       "haven-red": {
-        "filled": 8,
+        "filled": 9,
         "capacity": 48
       }
     }
@@ -632,10 +648,21 @@
   "warnings": [],
   "tip": {
     "paragraphs": [
-      "Thanksgiving week is here, so take a minute to thank your residents. A quick note or a hello at the door goes a long way.",
-      "We are two beds away from being completely full! Great work! Time to start focusing on spring of next year.",
-      "To wrap things up, there are some people that have been unapproved for a while now, specifically Nico at Avonlea House. At this point, and in future semesters as we get closer to filling, we should give people time limits of when they have to sign by, or we're going to open up the bed to allow others to sign."
-    ]
+      "Congratulations to every team, Winter 2027 is completely full! That's a huge accomplishment, and it happened because of the work each of you put in. Thank you.",
+      "Now let's do everything we can to get ready for checkouts and check-ins. Here are the key dates:"
+    ],
+    "items": [
+      "Dec 16-19 (Wed-Sat): Checkouts and cleaning",
+      "Dec 21-23 (Mon-Wed): Office closed",
+      "Dec 24-25 (Thu-Fri): Christmas Eve and Christmas",
+      "Dec 28 (Mon): Office closed",
+      "Dec 29-30 (Tue-Wed): Office open, RFOs",
+      "Dec 31-Jan 1 (Thu-Fri): New Year's Eve and New Year's Day",
+      "Jan 2 (Sat): Work day, office open, RFOs. If everything is done and prepped, you can take it off, but plan on it in case it's needed.",
+      "Jan 4-5 (Mon-Tue): Move-in days",
+      "Jan 6 (Wed): Classes begin"
+    ],
+    "closing": "A manager shared this insight in the handbook: \"Returning a week early is crucial for a smooth check-in. Before Christmas break, we completed audits, labeled envelopes, prepped keys and parking passes, sent security deposits, and more. Despite our efforts, returning three days before check-ins revealed just how much still needed to be done—150+ emails, calls, contract transfers, clean checks, audits, unlocking apartments, and shoveling. We had to work extra hours to get everything ready. Early preparation helped, but coming back early made all the difference.\" Follow the employee calendar and come back with enough time to shovel and prepare."
   },
   "communityHousing": {
     "asOf": "2026-11-20",

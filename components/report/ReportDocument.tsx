@@ -110,9 +110,10 @@ export function ReportDocument({
 }
 
 function CoverPage({ report, config }: { report: ReportData; config: TeamsConfig }) {
-  const custom = report.tip?.paragraphs?.length || report.tip?.intro ? report.tip : null;
-  const tip: { intro?: string; link?: string; closing?: string; paragraphs?: string[] } = custom ?? config.tip;
+  const custom = report.tip?.paragraphs?.length || report.tip?.items?.length || report.tip?.intro ? report.tip : null;
+  const tip: { intro?: string; link?: string; closing?: string; paragraphs?: string[]; items?: string[] } = custom ?? config.tip;
   const paragraphs = tip.paragraphs?.filter((paragraph) => paragraph.trim()) ?? [];
+  const items = tip.items?.filter((item) => item.trim()) ?? [];
   return (
     <section id="cover" className="sheet mx-auto mb-6 flex min-h-[680px] w-full max-w-[920px] flex-col overflow-hidden bg-white shadow-md md:min-h-[980px] md:flex-row print:mb-0 print:shadow-none">
       <aside className="flex flex-col bg-brand px-4 py-4 text-white md:w-[230px] md:px-4 md:py-5">
@@ -131,12 +132,22 @@ function CoverPage({ report, config }: { report: ReportData; config: TeamsConfig
         </div>
         <div className="mt-12 max-w-xl text-[17px] leading-relaxed">
           <p className="text-xl font-bold">Tip of the Week:</p>
-          {paragraphs.length ? (
-            paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-4">
-                {paragraph}
-              </p>
-            ))
+          {paragraphs.length || items.length ? (
+            <>
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph} className="mt-4">
+                  {paragraph}
+                </p>
+              ))}
+              {items.length ? (
+                <ul className="mt-4 list-disc space-y-1 pl-5">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {tip.closing ? <p className="mt-4">{tip.closing}</p> : null}
+            </>
           ) : (
             <>
               <p className="mt-4">{tip.intro}</p>
