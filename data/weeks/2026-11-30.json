@@ -1,0 +1,51 @@
+{
+  "tip": {
+    "paragraphs": [
+      "Congratulations to every team, Winter 2027 is completely full! That's a huge accomplishment, and it happened because of the work each of you put in. Thank you.",
+      "Now let's do everything we can to get ready for checkouts and check-ins. Here are the key dates:"
+    ],
+    "items": [
+      "Dec 16-19 (Wed-Sat): Checkouts and cleaning",
+      "Dec 21-23 (Mon-Wed): Office closed",
+      "Dec 24-25 (Thu-Fri): Christmas Eve and Christmas",
+      "Dec 28 (Mon): Office closed",
+      "Dec 29-30 (Tue-Wed): Office open, RFOs",
+      "Dec 31-Jan 1 (Thu-Fri): New Year's Eve and New Year's Day",
+      "Jan 2 (Sat): Work day, office open, RFOs. If everything is done and prepped, you can take it off, but plan on it in case it's needed.",
+      "Jan 4-5 (Mon-Tue): Move-in days",
+      "Jan 6 (Wed): Classes begin"
+    ],
+    "closing": "A manager shared this insight in the handbook: \"Returning a week early is crucial for a smooth check-in. Before Christmas break, we completed audits, labeled envelopes, prepped keys and parking passes, sent security deposits, and more. Despite our efforts, returning three days before check-ins revealed just how much still needed to be done—150+ emails, calls, contract transfers, clean checks, audits, unlocking apartments, and shoveling. We had to work extra hours to get everything ready. Early preparation helped, but coming back early made all the difference.\" Follow the employee calendar and come back with enough time to shovel and prepare."
+  },
+  "nextSemester": {
+    "callouts": {
+      "decimals": 0
+    }
+  },
+  "lastYearChart": [
+    { "date": "2025-04-28", "value": 66 },
+    { "date": "2025-05-05", "value": 107 },
+    { "date": "2025-05-12", "value": 127 },
+    { "date": "2025-05-19", "value": 154 },
+    { "date": "2025-06-03", "value": 187 },
+    { "date": "2025-06-09", "value": 201 },
+    { "date": "2025-06-16", "value": 220 },
+    { "date": "2025-07-01", "value": 232 },
+    { "date": "2025-07-07", "value": 237 },
+    { "date": "2025-07-21", "value": 283 },
+    { "date": "2025-08-08", "value": 347 },
+    { "date": "2025-08-18", "value": 376 },
+    { "date": "2025-08-27", "value": 394 },
+    { "date": "2025-09-01", "value": 399 },
+    { "date": "2025-09-09", "value": 401 },
+    { "date": "2025-09-15", "value": 425 },
+    { "date": "2025-09-22", "value": 457 },
+    { "date": "2025-10-13", "value": 588 },
+    { "date": "2025-10-20", "value": 631 },
+    { "date": "2025-10-27", "value": 660 },
+    { "date": "2025-11-03", "value": 671 },
+    { "date": "2025-11-17", "value": 696 },
+    { "date": "2025-11-25", "value": 697 },
+    { "date": "2025-12-01", "value": 697 }
+  ]
+}
