@@ -644,7 +644,8 @@ test("11/16 archive stays the published week", () => {
   assert.equal(JSON.stringify(archive), JSON.stringify(report));
 });
 
-test("shipped report is the 11/23/2026 Winter week", () => {
+test("11/23 archive stays the published week", () => {
+  const report = JSON.parse(fs.readFileSync(path.join(root, "data/archive/2026-11-23.json"), "utf8"));
   assert.equal(report.reportDate, "2026-11-23");
   assert.equal(report.semester, "Winter 2027");
   assert.equal(report.capacity, 700);
@@ -717,6 +718,95 @@ test("shipped report is the 11/23/2026 Winter week", () => {
   assert.equal(JSON.stringify(report).includes("notes"), false);
   assert.equal(report.warnings.length, 0);
   const archive = JSON.parse(fs.readFileSync(path.join(root, "data/archive/2026-11-23.json"), "utf8"));
+  assert.equal(JSON.stringify(archive), JSON.stringify(report));
+});
+
+test("shipped report is the 11/30/2026 Winter week", () => {
+  assert.equal(report.reportDate, "2026-11-30");
+  assert.equal(report.semester, "Winter 2027");
+  assert.equal(report.capacity, 700);
+  const filled = Object.values(report.properties).reduce((sum, property) => sum + property.filled, 0);
+  const unapproved = Object.values(report.properties).reduce((sum, property) => sum + property.unapproved, 0);
+  const inactive = Object.values(report.properties).reduce((sum, property) => sum + property.inactive, 0);
+  assert.equal(filled, 700);
+  assert.equal(unapproved, 0);
+  assert.equal(inactive, 19);
+  assert.equal(report.properties["carriage-house"].filled, 234);
+  assert.equal(report.properties["carriage-house"].inactive, 5);
+  assert.equal(report.properties["avonlea-house"].filled, 14);
+  assert.equal(report.properties["haven-175"].filled, 7);
+  assert.equal(report.properties["haven-green"].filled, 48);
+  assert.equal(report.properties["haven-163"].filled, 7);
+  assert.equal(report.callouts.bnh, 700 / 700);
+  const womenFilled = 234 + 8 + 14 + 66 + 7 + 7 + 140 * (92 / 140) + 48 * (24 / 48) + 48 * (24 / 48);
+  const menFilled = 79 + 24 + 6 + 12 + 7 + 140 * (48 / 140) + 48 * (24 / 48) + 48 * (24 / 48);
+  assert.equal(womenFilled + menFilled, 700);
+  assert.equal(report.callouts.women, womenFilled / 476);
+  assert.equal(report.callouts.men, menFilled / 224);
+  assert.equal((report.callouts.women * 100).toFixed(0), "100");
+  assert.equal((report.callouts.men * 100).toFixed(0), "100");
+  assert.equal(report.highlights.women, 7181 / 8333);
+  assert.equal(report.highlights.men, 7646 / 7911);
+  assert.equal(report.highlights.marketSold, 14827);
+  assert.equal((report.callouts.market * 100).toFixed(0), "91");
+  assert.equal((report.highlights.women * 100).toFixed(0), "86");
+  assert.equal((report.highlights.men * 100).toFixed(0), "97");
+  assert.equal(report.highlights.contractsSoldThisWeek, 2);
+  assert.deepEqual(report.highlights.houses, { label: "There was a tie", count: 1 });
+  assert.deepEqual(report.highlights.apartments, { label: "There was a tie", count: 0 });
+  assert.equal(report.nextSemester.properties["carriage-house"].filled, 114);
+  assert.equal(report.nextSemester.properties["haven-163"].filled, 7);
+  assert.equal(report.nextSemester.properties["haven-green"].filled, 18);
+  assert.equal(report.nextSemester.callouts.bnh, 302 / 700);
+  assert.equal(report.nextSemester.callouts.market, 2269 / 16244);
+  assert.equal((report.nextSemester.callouts.bnh * 100).toFixed(0), "43");
+  assert.equal((report.nextSemester.callouts.market * 100).toFixed(0), "14");
+  assert.equal(report.goals["shalynn-kate"].week, 0);
+  assert.equal(report.goals["kelsee-shaylee"].week, 1);
+  assert.equal(report.goals["kenzie-lauren"].week, 1);
+  assert.equal(report.goals["shalynn-kate"].month, 1);
+  assert.equal(report.goals["kelsee-shaylee"].month, 2);
+  assert.equal(report.goals["kenzie-lauren"].month, 18);
+  assert.equal(
+    report.goals["shalynn-kate"].month + report.goals["kelsee-shaylee"].month + report.goals["kenzie-lauren"].month,
+    21,
+  );
+  assert.equal(report.lastYear.bnh, 697 / 700);
+  assert.equal(report.lastYear.marketSold, 15238);
+  assert.equal(report.lastYear.marketCapacity, 16176);
+  assert.equal(report.properties["carriage-house"].lastYear, 234);
+  assert.equal(report.properties["haven-blue"].lastYear, 139);
+  assert.equal(report.properties["avonlea-men"].lastYear, 78);
+  const prior = report.lastYear.monthlyContracts.filter((point) => point.value != null);
+  assert.deepEqual(prior.at(-1), { label: "11/30", value: 697 });
+  assert.deepEqual(prior.at(-2), { label: "11/23", value: 697 });
+  assert.deepEqual(report.communityHousing.total, { filled: 45, capacity: 48 });
+  assert.equal(report.communityHousing.asOf, "2026-11-20");
+  assert.equal(report.communityHousing.offices, undefined);
+  assert.deepEqual(report.communityHousing.properties["rock-casa"], { filled: 3, capacity: 3 });
+  assert.deepEqual(report.communityHousing.properties["classic-122"].leaseStarts, [
+    { text: "start date of December 1", unit: "Basement" },
+  ]);
+  assert.deepEqual(report.tip.paragraphs, [
+    "Congratulations to every team, Winter 2027 is completely full! That's a huge accomplishment, and it happened because of the work each of you put in. Thank you.",
+    "Now let's do everything we can to get ready for checkouts and check-ins. Here are the key dates:",
+  ]);
+  assert.deepEqual(report.tip.items, [
+    "Dec 16-19 (Wed-Sat): Checkouts and cleaning",
+    "Dec 21-23 (Mon-Wed): Office closed",
+    "Dec 24-25 (Thu-Fri): Christmas Eve and Christmas",
+    "Dec 28 (Mon): Office closed",
+    "Dec 29-30 (Tue-Wed): Office open, RFOs",
+    "Dec 31-Jan 1 (Thu-Fri): New Year's Eve and New Year's Day",
+    "Jan 2 (Sat): Work day, office open, RFOs. If everything is done and prepped, you can take it off, but plan on it in case it's needed.",
+    "Jan 4-5 (Mon-Tue): Move-in days",
+    "Jan 6 (Wed): Classes begin",
+  ]);
+  assert.equal(report.tip.closing.startsWith("A manager shared this insight in the handbook:"), true);
+  assert.equal(report.tip.closing.includes("Jan 2"), false);
+  assert.equal(JSON.stringify(report).includes("notes"), false);
+  assert.equal(report.warnings.length, 0);
+  const archive = JSON.parse(fs.readFileSync(path.join(root, "data/archive/2026-11-30.json"), "utf8"));
   assert.equal(JSON.stringify(archive), JSON.stringify(report));
 });
 
