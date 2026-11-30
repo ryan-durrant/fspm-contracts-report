@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local sheet exports; may contain resident names
 /uploads/
+
+# restored by scripts/materialize-fonts.mjs before dev and build
+/app/fonts/*.woff2

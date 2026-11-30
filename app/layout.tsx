@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// Self-hosted so the static export does not download Google Fonts.
+// Google sometimes returns extensionless /l/font?kit= URLs, and Next 16.3
+// Turbopack then fails with "next/font/google queries have exactly one entry".
+const sourceSans = localFont({
+  src: [
+    { path: "./fonts/source-sans-3-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/source-sans-3-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/source-sans-3-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-source",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
